@@ -1,7 +1,7 @@
 // Run: node --test puzzle-board/tests/logic.test.js
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const L = require('../logic.js');
+const L = require('../app/logic.js');
 
 function board(...cards) {
   const b = L.newBoard('t');

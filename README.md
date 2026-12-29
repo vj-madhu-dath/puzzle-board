@@ -18,7 +18,7 @@ holds one board with its pictures and can be opened in another browser.
 
 ## Run locally
 
-Open `index.html`. There is no build step and there are no dependencies.
+Open `app/index.html` for the board, or `index.html` for the site around it. There is no build step and there are no dependencies.
 A local copy and the website keep separate boards.
 
 ## Tests

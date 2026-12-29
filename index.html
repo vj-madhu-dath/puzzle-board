@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Blocks every network request the page could make, so boards cannot leave the browser. -->
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#2c1a0e">
 <title>Puzzle Board — a cork wall for solving any puzzle</title>
 <meta name="description" content="Pin clues, ideas, questions and photos to a cork wall, tie wool between them, and see what to check next. Free, no account, nothing uploaded.">
 <link rel="canonical" href="https://vj-madhu-dath.github.io/puzzle-board/">
@@ -15,44 +15,82 @@
 <meta property="og:image" content="https://vj-madhu-dath.github.io/puzzle-board/assets/example.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23204044'/%3E%3Cpath d='M8 22 24 10' stroke='%23f2c14e' stroke-width='3'/%3E%3Ccircle cx='8' cy='22' r='4' fill='%23fff'/%3E%3Ccircle cx='24' cy='10' r='4' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Puzzle Board", "url": "https://vj-madhu-dath.github.io/puzzle-board/", "description": "Pin clues, ideas, questions and photos to a cork wall, tie wool between them, and see what to check next. Free, no account, nothing uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any modern web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
-<header class="top">
-  <button id="boardsBtn" class="board-name" type="button" aria-haspopup="dialog"><span id="boardName"></span><span aria-hidden="true">▾</span></button>
-  <nav class="tabs" aria-label="Views">
-    <button type="button" data-view="board">Wall</button>
-    <button type="button" data-view="list">List</button>
-    <button type="button" data-view="grid">Grid</button>
-  </nav>
-  <button id="status" class="status" type="button"></button>
-  <input id="search" type="search" placeholder="Search" aria-label="Search cards">
-  <button id="undoBtn" class="btn quiet" type="button">Undo</button>
-  <button id="redoBtn" class="btn quiet" type="button">Redo</button>
-  <button id="nextBtn" class="btn" type="button" aria-expanded="false" aria-controls="side">What next?</button>
-  <button id="addBtn" class="btn primary" type="button" aria-haspopup="dialog">Add</button>
-</header>
-
-<div id="linkBanner" class="link-banner" role="status" hidden>
-  <span id="linkText"></span>
-  <button id="linkCancel" class="btn" type="button">Cancel</button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 22 24 10" stroke="#f2c14e" stroke-width="3"/><circle cx="8" cy="22" r="4"/><circle cx="24" cy="10" r="4"/></svg><span>Puzzle Board</span></a>
+<nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="blog/">Guides</a><a href="about.html">About</a></nav>
+<a class="btn primary go" href="app/">Open the board</a>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-note">
+<h1>Pin it up. Work it out.</h1>
+<p>Puzzle Board is a cork wall for any problem with loose ends. Pin up what you know, tie wool between the pieces, and it lists what to check next.</p>
+<p class="actions"><a class="btn primary" href="app/">Open the board</a> <a class="btn" href="#how">See how it works</a></p>
+<p class="small">Free. No account. Nothing is uploaded.</p>
 </div>
+<a class="hero-pic" href="app/"><img src="assets/example.jpg" width="1500" height="1002" alt="An example wall about a missing violin: portraits, notes and pins around a town map, joined by coloured wool." fetchpriority="high"></a>
+</div></section>
 
-<main class="main">
-  <div id="view" class="view"></div>
-  <aside id="side" class="side" aria-label="Details"></aside>
+<section id="how"><div class="wrap">
+<h2>From loose facts to a next step</h2>
+<ol class="notes">
+<li><h3>Pin up what you know</h3><p>Write one plain fact on a note. Then add an idea that might explain it, a question you can’t answer, or a test you could run.</p></li>
+<li><h3>Tie wool between them</h3><p>Drag from a note’s pin to another note. Say whether the first supports the second, contradicts it, or is only related.</p></li>
+<li><h3>Ask what to do next</h3><p>The board reads your notes and wool, and lists the checks still missing. Each one comes with its reason.</p></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="wrap split">
+<div><h2>It asks what you haven’t checked</h2>
+<p>These come from the example board, where a violin has gone missing from a concert hall. The list follows plain rules. It never guesses the answer and never gives a score.</p>
+<p><a href="blog/what-next.html">How What next? decides</a></p></div>
+<ol class="next-list">
+<li><strong>Do “Ask the station for the locker records”</strong> It checks “Tomas hid it at the station”.</li>
+<li><strong>Check “Guard logged no visitors after 9” against “Tomas hid it at the station”</strong> It supports “Ines bribed the guard”. If it says something different here, it tells your two front-runners apart.</li>
+<li><strong>Answer “Who had a key to the stage door?”</strong> This question is still open.</li>
+</ol>
+</div></section>
+
+<section><div class="wrap split">
+<div><h2>The same board, three ways</h2>
+<p><strong>Wall</strong> is for spreading things out. <strong>List</strong> is for typing quickly, and suits a phone. <strong>Grid</strong> sets every clue against every idea, so the gaps show.</p>
+<p><a href="blog/grid.html">Reading a board as a grid</a></p></div>
+<div class="table-wrap"><table>
+<caption>Part of the example board, read as a grid</caption>
+<thead><tr><th scope="col">Clue</th><th scope="col">Mira took it herself for the insurance</th><th scope="col">Tomas hid it at the station</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mira says she took the tram home at 9:15</th><td class="no">✕ Contradicts</td><td class="blank">Not checked</td></tr>
+<tr><th scope="row">Tram line closed from 9 pm that night</th><td class="yes">✓ Supports</td><td class="blank">Not checked</td></tr>
+<tr><th scope="row">Station camera shows a tall figure with a long bag</th><td class="blank">Not checked</td><td class="yes">✓ Supports</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td>1 for, 1 against</td><td>1 for, 0 against</td></tr></tfoot>
+</table></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Learn one part at a time</h2>
+<ul class="guides">
+<li><a href="blog/four-kinds-of-note.html">Four kinds of note, and why they are kept apart</a><p>Clues, ideas, questions and tests each do a different job on the board.</p></li>
+<li><a href="blog/tying-wool.html">Tying wool: supports, contradicts, related</a><p>How to join two notes, and what each kind of wool tells the board.</p></li>
+<li><a href="blog/what-next.html">What next? How the board decides what to suggest</a><p>The rules behind the suggestions, in the order they are used.</p></li>
+</ul>
+<p><a href="blog/">All ten guides</a></p>
+</div></section>
+
+<section class="closing"><div class="wrap">
+<h2>Your browser holds the only copy</h2>
+<p>No server is involved, so your board isn’t sent anywhere, and nobody can recover it for you either. Save a backup file now and then.</p>
+<p class="actions"><a class="btn primary" href="app/">Open the board</a> <a class="btn" href="blog/boards-and-backups.html">How backups work</a></p>
+</div></section>
 </main>
-
-<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
-<input id="imageFile" type="file" accept="image/*" hidden>
-<input id="backupFile" type="file" accept=".json,application/json" hidden>
-
-<script src="logic.js"></script>
-<script src="look.js"></script>
-<script src="store.js"></script>
-<script src="picture.js"></script>
-<script src="example-wall.js"></script>
-<script src="app.js"></script>
+<footer class="site"><div class="wrap">
+<p>Boards and pictures stay in your browser.</p>
+<nav aria-label="Footer"><a href="app/">Open the board</a><a href="blog/">Guides</a><a href="about.html">About</a></nav>
+</div></footer>
 </body>
 </html>

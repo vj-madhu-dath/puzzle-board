@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Blocks every network request the page could make, so boards cannot leave the browser. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'">
+<title>Your board — Puzzle Board</title>
+<meta name="description" content="Pin clues, ideas, questions and photos to a cork wall, tie wool between them, and see what to check next. Free, no account, nothing uploaded.">
+<link rel="canonical" href="https://vj-madhu-dath.github.io/puzzle-board/app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your board — Puzzle Board">
+<meta property="og:description" content="Pin clues, ideas, questions and photos to a cork wall, tie wool between them, and see what to check next. Free, no account, nothing uploaded.">
+<meta property="og:url" content="https://vj-madhu-dath.github.io/puzzle-board/app/">
+<meta property="og:image" content="https://vj-madhu-dath.github.io/puzzle-board/assets/example.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23204044'/%3E%3Cpath d='M8 22 24 10' stroke='%23f2c14e' stroke-width='3'/%3E%3Ccircle cx='8' cy='22' r='4' fill='%23fff'/%3E%3Ccircle cx='24' cy='10' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../" aria-label="Puzzle Board home page" title="Puzzle Board home page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 22 24 10" stroke="#f2c14e" stroke-width="3"/><circle cx="8" cy="22" r="4"/><circle cx="24" cy="10" r="4"/></svg></a>
+  <button id="boardsBtn" class="board-name" type="button" aria-haspopup="dialog"><span id="boardName"></span><span aria-hidden="true">▾</span></button>
+  <nav class="tabs" aria-label="Views">
+    <button type="button" data-view="board">Wall</button>
+    <button type="button" data-view="list">List</button>
+    <button type="button" data-view="grid">Grid</button>
+  </nav>
+  <button id="status" class="status" type="button"></button>
+  <input id="search" type="search" placeholder="Search" aria-label="Search cards">
+  <button id="undoBtn" class="btn quiet" type="button">Undo</button>
+  <button id="redoBtn" class="btn quiet" type="button">Redo</button>
+  <button id="nextBtn" class="btn" type="button" aria-expanded="false" aria-controls="side">What next?</button>
+  <button id="addBtn" class="btn primary" type="button" aria-haspopup="dialog">Add</button>
+</header>
+
+<div id="linkBanner" class="link-banner" role="status" hidden>
+  <span id="linkText"></span>
+  <button id="linkCancel" class="btn" type="button">Cancel</button>
+</div>
+
+<main class="main">
+  <div id="view" class="view"></div>
+  <aside id="side" class="side" aria-label="Details"></aside>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<input id="imageFile" type="file" accept="image/*" hidden>
+<input id="backupFile" type="file" accept=".json,application/json" hidden>
+
+<script src="logic.js"></script>
+<script src="look.js"></script>
+<script src="store.js"></script>
+<script src="picture.js"></script>
+<script src="example-wall.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
